@@ -1,0 +1,67 @@
+.main-title {
+  color: #1e2a78;
+}
+
+/* Card */
+.academic-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 300px;
+  cursor: pointer;
+}
+
+.academic-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 25px;
+  transition: 0.4s;
+}
+
+.overlay h3 {
+  font-weight: 700;
+}
+
+.overlay p {
+  margin-bottom: 15px;
+}
+
+/* Button Gradient */
+.gradient-btn {
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff0057, #6a00ff);
+  font-weight: 600;
+  width: fit-content;
+}
+
+/* Hover Effects */
+.academic-card:hover img {
+  transform: scale(1.1);
+}
+
+.academic-card:hover .overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Mobile Fix */
+@media (max-width: 768px) {
+  .academic-card {
+    height: 250px;
+  }
+}

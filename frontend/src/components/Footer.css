@@ -1,0 +1,60 @@
+.footer {
+  background: linear-gradient(90deg, #1e2a78, #0d1b4c);
+}
+
+.footer-link {
+  color: #ccc;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 6px;
+  transition: 0.3s;
+}
+
+.footer-link:hover {
+  color: #fff;
+  padding-left: 5px;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 10px;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+/* Individual colors */
+.facebook {
+  background: #3b5998;
+}
+
+.instagram {
+  background: #e1306c;
+}
+
+/* Hover Effects */
+.icon:hover {
+  transform: scale(1.1);
+  opacity: 0.9;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .footer {
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
