@@ -11,7 +11,7 @@
   position: relative;
   width: 100%;
   max-width: 1000px;
-  height: 320px;
+  height: 430px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -21,24 +21,29 @@
 .slider-card {
   position: absolute;
   width: 320px;
-  height: 280px;
+  min-height: 390px;
   border-radius: 15px;
   background: #fff;
   transition: all 0.5s ease;
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Image */
 .slider-card img {
   width: 100%;
-  height: 140px;
+  height: 180px;
   object-fit: cover;
 }
 
 /* Content */
 .card-body {
-  padding: 15px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .card-body h5 {
@@ -49,6 +54,21 @@
 .card-body p {
   font-size: 14px;
   color: #666;
+}
+
+.fee-details {
+  min-height: 82px;
+  margin-top: 4px;
+}
+
+.fee-details p {
+  color: #2f3a4a;
+  line-height: 1.35;
+}
+
+.fee-button {
+  margin-top: auto;
+  width: 100%;
 }
 
 .card-body a {
@@ -133,6 +153,7 @@
     position: relative;   /* remove absolute */
     width: 90%;
     height: auto;
+    min-height: 0;
     transform: none !important;
     filter: none !important;
     opacity: 1 !important;
@@ -171,5 +192,9 @@
 
   .card-body p {
     font-size: 13px;
+  }
+
+  .fee-details {
+    min-height: 0;
   }
 }

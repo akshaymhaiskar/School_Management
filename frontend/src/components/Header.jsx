@@ -1,20 +1,29 @@
 import React, { useState } from "react";
 import logo from "../assets/logo.png";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FaBars, FaTimes } from "react-icons/fa";
 import "./Header.css";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const navItems = [
+    { label: "Home", href: "#home" },
+    { label: "About", href: "#about" },
+    { label: "Fee Structure", href: "#fees" },
+    { label: "Highlights", href: "#highlights" },
+    { label: "Achievements", href: "#achievements" },
+    { label: "Testimonials", href: "#testimonials" },
+  ];
 
   return (
-    <div className="header-container" id="home">
+    <div className="header-container">
       <header className="header">
 
         {/* Logo */}
-        <Link to="/" className="logo">
+        <a href={location.pathname === "/" ? "#home" : "/#home"} className="logo">
           <img src={logo} alt="Logo" />
-        </Link>
+        </a>
 
         {/* Hamburger */}
         <div className="menu-icon" onClick={() => setMenuOpen(true)}>
@@ -34,12 +43,16 @@ const Header = () => {
             <FaTimes />
           </div>
 
-          <li><Link to="/" onClick={() => setMenuOpen(false)}>Home</Link></li>
-          <li><Link to="/about" onClick={() => setMenuOpen(false)}>About</Link></li>
-          <li><Link to="/fees" onClick={() => setMenuOpen(false)}>Fee Structure</Link></li>
-          <li><Link to="/highlights" onClick={() => setMenuOpen(false)}>Highlights</Link></li>
-          <li><Link to="/achievements" onClick={() => setMenuOpen(false)}>Achievements</Link></li>
-          <li><Link to="/testimonials" onClick={() => setMenuOpen(false)}>Testimonials</Link></li>
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={location.pathname === "/" ? item.href : `/${item.href}`}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
 
           {/* Mobile Button */}
           <li className="mobile-btn">

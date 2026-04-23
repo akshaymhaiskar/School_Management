@@ -1,0 +1,18 @@
+:root {
+  --header-offset: 88px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+}
+
+section[id] {
+  scroll-margin-top: var(--header-offset);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-offset: 96px;
+  }
+}
